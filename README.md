@@ -1,28 +1,53 @@
-# TP Bibliothèque — API REST Laravel
+# Library Loans — Laravel REST API
 
-API REST de gestion des emprunts de livres d'une bibliothèque.
+A Laravel REST API for managing book loans in a library: record who borrowed which book, track due dates, and mark books as returned.
 
-## Technologies utilisées
+## Features
+- Full CRUD on loans with `apiResource` routes
+- Dedicated endpoint to mark a loan as returned
+- Request validation (required fields, valid email, dates, allowed statuses)
+- Loan status: `active`, `returned` or `overdue`
+- Consistent JSON responses with `data`, `message` and a `404` when a loan doesn't exist
+
+## Technologies
 - Laravel 12
 - PHP 8.4
 - MySQL 8
 - Docker
 
+## Data model — `loans`
+| Field | Type |
+|---|---|
+| `borrower_name` | string |
+| `borrower_email` | string |
+| `book_title` | string |
+| `borrowed_at` | date (optional) |
+| `due_date` | date (optional) |
+| `returned` | boolean (default `false`) |
+| `status` | `active` / `returned` / `overdue` (default `active`) |
+
 ## Endpoints
 
-| Méthode | URL | Description |
-|---------|-----|-------------|
-| GET | /api/loans | Lister tous les emprunts |
-| POST | /api/loans | Créer un emprunt |
-| GET | /api/loans/{id} | Afficher un emprunt |
-| PUT | /api/loans/{id} | Modifier un emprunt |
-| PATCH | /api/loans/{id}/return | Marquer comme rendu |
-| DELETE | /api/loans/{id} | Supprimer un emprunt |
+| Method | URL | Description |
+|---|---|---|
+| GET | `/api/loans` | List all loans |
+| POST | `/api/loans` | Create a loan |
+| GET | `/api/loans/{id}` | Show a loan |
+| PUT | `/api/loans/{id}` | Update a loan |
+| PATCH | `/api/loans/{id}/return` | Mark as returned |
+| DELETE | `/api/loans/{id}` | Delete a loan |
 
-## Lancer le projet
-```bash
-docker-compose up --build
-```
+## Files in this repository
+This repository contains the key files of the exercise, to place in a Laravel project:
 
-## Auteur
-Ton Nom — Département Génie Informatique et IA
+| File | Goes in |
+|---|---|
+| `LoanController.php` | `app/Http/Controllers/` |
+| `Loan.php` | `app/Models/` |
+| `2026_03_11_100727_create_loans_table.php` | `database/migrations/` |
+| `api.php` | `routes/` |
+
+Then run `php artisan migrate` and test the endpoints with Postman.
+
+## Author
+**Ahmed Ahrabar** — [@ahmedahrabar-hub](https://github.com/ahmedahrabar-hub) · Computer Science & AI Engineering Department
